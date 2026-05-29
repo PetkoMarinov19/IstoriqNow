@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="bg">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Исторически календар — Възрожденски Ловеч</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="paper-texture" aria-hidden="true"></div>
+    <div class="parallax-bg" aria-hidden="true">
+        <svg width="1600" height="600" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice"
+            xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#dfc9aa" stroke-width="1.2" opacity="0.35">
+                <path d="M0 200 C200 120, 400 280, 600 200 C800 120,1000 280,1200 200 C1400 120,1600 280,1800 200" />
+            </g>
+        </svg>
+    </div>
+    <header class="site-header">
+        <h1>Исторически календар на възрожденски Ловеч (XIX век)
+            <span class="ornament" aria-hidden="true">
+                <svg width="120" height="18" viewBox="0 0 120 18" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path d="M4 9 C20 2, 40 16, 60 9 C80 2,100 16,116 9" stroke="#f3e6d3" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+                </svg>
+            </span>
+        </h1>
+        <div class="filters">
+            <button type="button" data-filter="All" class="filter-btn active"
+                aria-label="Филтър - Всички категории">Всички</button>
+            <button type="button" data-filter="Politics" class="filter-btn"
+                aria-label="Филтър - Политика">Политика</button>
+            <button type="button" data-filter="Culture" class="filter-btn"
+                aria-label="Филтър - Култура">Култура</button>
+            <button type="button" data-filter="Church" class="filter-btn" aria-label="Филтър - Църква">Църква</button>
+        </div>
+        <nav class="main-menu" role="navigation" aria-label="Основно меню">
+            <button type="button" class="menu-btn" id="menu-home">Начало</button>
+            <button type="button" class="menu-btn" id="menu-calendar">Календар</button>
+            <button type="button" class="menu-btn" id="menu-about">За проекта</button>
+            <div class="search-wrap">
+                <input id="search" type="search" placeholder="Търси събитие..." aria-label="Търси събитие">
+                <button type="button" id="search-clear" class="search-clear" aria-label="Изчисти търсенето">×</button>
+            </div>
+            <div class="view-toggle-wrap">
+                <button type="button" id="view-toggle" class="menu-btn" aria-pressed="false">Грид изглед</button>
+            </div>
+        </nav>
+        <div id="spinner" class="spinner" aria-hidden="true" title="Зареждане"></div>
+    </header>
+
+    <main>
+        <section class="container">
+            <section id="hero" class="hero" aria-label="Политически акценти">
+                <div class="hero-left">
+                    <h2>Политически акценти от възрожденски Ловеч</h2>
+                    <p class="hero-sub">Избрани записи от архива — всички политически събития са взети от данните.</p>
+                    <div class="hero-actions">
+                        <button type="button" id="btn-open-calendar" class="primary-btn"
+                            aria-label="Отвори пълния календар">Отвори календара</button>
+                        <button type="button" id="btn-politics" class="secondary-btn"
+                            aria-label="Филтрирай само политически събития">Покажи Политика</button>
+                    </div>
+                </div>
+                <div class="hero-list" id="hero-list" role="region" aria-label="Последни политически събития">
+                    <button type="button" id="hero-prev" class="hero-control" aria-label="Предишен акцент">‹</button>
+                    <div class="hero-carousel" id="hero-carousel"></div>
+                    <div class="hero-dots" id="hero-dots" aria-hidden="true"></div>
+                    <button type="button" id="hero-next" class="hero-control" aria-label="Следващ акцент">›</button>
+                </div>
+            </section>
+
+            <nav class="month-nav" id="month-nav" aria-label="Навигация по месеци"></nav>
+
+            <div class="legend">
+                <span class="legend-item"><span class="dot politics"></span> Политика</span>
+                <span class="legend-item"><span class="dot culture"></span> Култура</span>
+                <span class="legend-item"><span class="dot church"></span> Църква</span>
+            </div>
+
+            <section id="months" class="months-grid" aria-live="polite"></section>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
